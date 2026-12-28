@@ -71,7 +71,7 @@ jobs:
            await shot(1)
            await p.keyboard.press('Space')
            await p.waitForFunction(()=>s.shots===1&&!flight)
-           await p.evaluate(()=>{s.level=6;level(s);angle=-.67})
+           await p.evaluate(()=>{s.level=6;level(s);announceReef();angle=-.67})
            await shot(2)
            await p.evaluate(()=>{s.state='draft';s.choices=[1,3,7]})
            await shot(3)
@@ -81,6 +81,7 @@ jobs:
              await p.evaluate(i=>{s.level=i;level(s);angle=.38},i)
              await p.waitForTimeout(140)
            }
+           await p.evaluate(()=>announceReef())
            await p.keyboard.press('c')
            await shot(4)
            await p.keyboard.press('Space')
