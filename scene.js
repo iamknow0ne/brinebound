@@ -284,7 +284,18 @@ function seal(x,y,size,color){
  star(0,-20,5,color);c.restore();
 }
 function brand(x,y){
- seal(x+22,y,23,gold);label('BRINEBOUND',x+55,y+1,compact?24:29,cream,'left',true);
+ seal(x+22,y,23,gold);
+ label('BRINEBOUND',x+55,y-(compact?11:4),compact?24:29,cream,'left',true);
+ c.save();
+ c.translate(x+55,y+(compact?17:28));
+ c.font='italic 21px Georgia,serif';
+ c.fillStyle=cream;c.shadowColor=ink;c.shadowBlur=5;
+ const dedication='Un jeu pour Maman';
+ c.fillText(dedication,0,0);
+ c.translate(c.measureText(dedication).width+16,-1);
+ // Draw the heart in red even on devices without a colour emoji font.
+ path('M0 9C-2 7 -10 1 -10 -4C-10 -10 -3 -12 0 -6C3 -12 10 -10 10 -4C10 1 2 7 0 9Z','#ff525b');
+ c.restore();
 }
 function menuIcons(x,y){
  const list=[['sound',meta.mute?'Activer le son':'Couper le son',soundToggle],['help','Comment jouer',()=>openPanel('help')],['pause','Pause et reliques',()=>openPanel('pause')]];
