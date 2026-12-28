@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041621">
+<title>Brinebound • Les jardins engloutis</title>
+<meta name="description" content="Plonge dans six récifs vivants. Fais éclater les bancs de bulles, libère les perles et assemble une collection de reliques à chaque expédition.">
+<style>
+@font-face{font-family:Space;src:url(space.woff2) format("woff2");font-weight:600}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#041621;overflow:hidden;color:white}
+main{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;outline:none}
+button{position:absolute;appearance:none;border:0;background:transparent;color:transparent;cursor:pointer;touch-action:manipulation;outline-offset:-1px;border-radius:10px;font-size:0}
+button:focus-visible,canvas:focus-visible{outline:2px solid #fff}
+#status{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}
+</style>
+</head>
+<body>
+<main><canvas tabindex="0" aria-label="Brinebound. Vise avec les flèches gauche et droite, espace pour tirer, X pour échanger, C pour armer l’onde, H pour l’aide, Échap pour la pause.">Brinebound nécessite un navigateur compatible Canvas.</canvas><div id="actions"></div><div id="status" role="status"></div></main>
+<script src="tide.js"></script>
+<script src="scene.js"></script>
+<script src="dive.js"></script>
+</body></html>
